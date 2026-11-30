@@ -81,7 +81,7 @@ test("admins get all modules in claims", async () => {
 	const res = await login("admin@test.rw", "Admin12345");
 	const claims = await claimsOf(res.body.firebaseToken);
 	assert.equal(claims.role, "administrator");
-	assert.equal(claims.modules.length, 9);
+	assert.equal(claims.modules.length, 10);
 });
 
 test("firebase-token endpoint requires an Express session", async () => {

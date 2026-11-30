@@ -1,5 +1,5 @@
 // Single source of truth for CMS module permissions (mirrored in client/src/cms/modules.ts).
-const MODULES = ["siteSettings", "pageText", "team", "partners", "publications", "gallery", "statistics", "impact", "jobs"];
+const MODULES = ["siteSettings", "pageText", "team", "partners", "publications", "gallery", "statistics", "impact", "mentalhealth", "jobs"];
 const ROLES = ["administrator", "publisher", "editor", "viewer"];
 const STAFF_ROLES = ROLES;
 

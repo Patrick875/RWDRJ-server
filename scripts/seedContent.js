@@ -2,7 +2,7 @@
 /*
  * Seeds Firebase RTDB from client/src/content/fallback-content.json (the same JSON the site
  * falls back to). Idempotent:
- *   - text, site settings, impact page: missing keys are added, existing values are kept;
+ *   - text, site settings and page modules: missing keys are added, existing values are kept;
  *   - collections: seeded only if the collection has never been written;
  *   - published and drafts/ copies are both filled.
  * Flags: --dry-run (print what would change), --force (overwrite everything with the JSON).
@@ -76,6 +76,7 @@ async function main() {
 	for (const [lang, tree] of Object.entries(data.content)) await doc(`content/${lang}`, tree);
 	await doc("site/settings", data.site.settings);
 	await doc("pages/impact", data.pages.impact);
+	await doc("pages/mentalhealth", data.pages.mentalhealth);
 
 	for (const [name, items] of Object.entries(data.collections)) {
 		for (const prefix of ["", "drafts/"]) {
