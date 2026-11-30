@@ -68,6 +68,19 @@ test("editor without a module cannot write it; with the module can", async () =>
 	await assertSucceeds(set(ref(pubEditor, "collections/publications/items/x"), newsItem("x")));
 });
 
+test("mental health page is editable only with its module", async () => {
+	const editor = db(env.authenticatedContext("u-mentalhealth", claims("editor", ["mentalhealth"])));
+	const otherEditor = db(env.authenticatedContext("u-other", claims("editor", ["team"])));
+	const page = {
+		headline: "Mental health",
+		intro: "",
+		sections: [{ id: "section-1", title: "Support", body: "<p>Find support</p>" }],
+	};
+	await assertSucceeds(set(ref(editor, "drafts/pages/mentalhealth"), page));
+	await assertSucceeds(set(ref(editor, "pages/mentalhealth"), page));
+	await assertFails(set(ref(otherEditor, "pages/mentalhealth"), page));
+});
+
 test("editors cannot remove published items; publishers and admins can", async () => {
 	const editor = db(env.authenticatedContext("u-ed", claims("editor", ["publications"])));
 	await assertFails(remove(ref(editor, "collections/publications/items/p1")));

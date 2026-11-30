@@ -63,20 +63,20 @@ const rules = {
 		".write": false,
 		content: { ".read": true, ".write": canEdit("pageText") },
 		site: { ".read": true, settings: { ".write": canEdit("siteSettings") } },
-		pages: { ".read": true, impact: { ".write": canEdit("impact") } },
+		pages: { ".read": true, impact: { ".write": canEdit("impact") }, mentalhealth: { ".write": canEdit("mentalhealth") } },
 		collections: { ".read": true, ...collections(true) },
 		drafts: {
 			".read": STAFF,
 			content: { ".write": canEdit("pageText") },
 			site: { settings: { ".write": canEdit("siteSettings") } },
-			pages: { impact: { ".write": canEdit("impact") } },
+			pages: { impact: { ".write": canEdit("impact") }, mentalhealth: { ".write": canEdit("mentalhealth") } },
 			collections: collections(false),
 		},
 		meta: { ".read": STAFF, ".write": isAdmin },
 	},
 };
 
-if (MODULES.length < 9) throw new Error("module list unexpectedly short");
+if (MODULES.length < 10) throw new Error("module list unexpectedly short");
 const out = path.join(__dirname, "..", "..", "database.rules.json");
 fs.writeFileSync(out, JSON.stringify(rules, null, "\t") + "\n");
 console.log(`wrote ${out}`);
